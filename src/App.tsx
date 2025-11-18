@@ -3,7 +3,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Index from "./pages/Index";
 import BlogDetail from "./pages/BlogDetail";
 import CaseStudyDetail from "./pages/CaseStudyDetail";
@@ -21,11 +21,14 @@ const App = () => (
         <Sonner />
         <BrowserRouter>
           <Routes>
-            <Route path="/" element={<Index />} />
-            <Route path="/book-meeting" element={<BookMeeting />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="/blog/:id" element={<BlogDetail />} />
-            <Route path="/case-study/:id" element={<CaseStudyDetail />} />
+            <Route path="/" element={<Navigate to="/en" replace />} />
+            <Route path=":lng">
+              <Route index element={<Index />} />
+              <Route path="book-meeting" element={<BookMeeting />} />
+              <Route path="contact" element={<Contact />} />
+              <Route path="blog/:id" element={<BlogDetail />} />
+              <Route path="case-study/:id" element={<CaseStudyDetail />} />
+            </Route>
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>

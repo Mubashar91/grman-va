@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { useTheme } from "@/components/ThemeProvider";
 import { Menu, X, Sun, Moon } from "lucide-react";
 import { useLocation, useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 export const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -11,6 +12,17 @@ export const Navbar = () => {
   const { theme, setTheme } = useTheme();
   const location = useLocation();
   const navigate = useNavigate();
+  const { t, i18n } = useTranslation();
+
+  const pathMatch = location.pathname.match(/^\/(en|de)\b/);
+  const currentLang = pathMatch?.[1] || i18n.language || "en";
+
+  // Sync i18n language with URL path
+  useEffect(() => {
+    if (currentLang && i18n.language !== currentLang) {
+      i18n.changeLanguage(currentLang);
+    }
+  }, [currentLang, i18n]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -46,11 +58,11 @@ export const Navbar = () => {
   };
 
   const navItems = [
-    { name: "Services", href: "#services" },
-    { name: "How It Works", href: "#how-it-works" },
-    { name: "Pricing", href: "#pricing" },
-    { name: "Testimonials", href: "#testimonials" },
-    { name: "FAQ", href: "#faq" },
+    { name: t("nav.services"), href: "#services" },
+    { name: t("nav.howItWorks"), href: "#how-it-works" },
+    { name: t("nav.pricing"), href: "#pricing" },
+    { name: t("nav.testimonials"), href: "#testimonials" },
+    { name: t("nav.faq"), href: "#faq" },
   ];
 
   const handleNavClick = async (hash: string) => {
@@ -62,8 +74,8 @@ export const Navbar = () => {
       }
     };
 
-    if (location.pathname !== '/') {
-      navigate('/');
+    if (location.pathname !== `/${currentLang}`) {
+      navigate(`/${currentLang}${hash}`);
       // Wait a tick for DOM to render on home, then scroll
       setTimeout(goScroll, 350);
     } else {
@@ -121,6 +133,41 @@ export const Navbar = () => {
             <motion.div
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6, delay: 0.35 }}
+              className="flex items-center space-x-1"
+            >
+              <Button
+                variant={currentLang === "en" ? "gold" : "ghost"}
+                size="sm"
+                onClick={() => {
+                  if (currentLang !== "en") {
+                    i18n.changeLanguage("en");
+                    const newPath = location.pathname.replace(/^\/(en|de)/, "/en");
+                    navigate(newPath + location.search + location.hash);
+                  }
+                }}
+                className="px-2 py-1 text-xs md:text-xs lg:text-sm"
+              >
+                {t("nav.english")}
+              </Button>
+              <Button
+                variant={currentLang === "de" ? "gold" : "ghost"}
+                size="sm"
+                onClick={() => {
+                  if (currentLang !== "de") {
+                    i18n.changeLanguage("de");
+                    const newPath = location.pathname.replace(/^\/(en|de)/, "/de");
+                    navigate(newPath + location.search + location.hash);
+                  }
+                }}
+                className="px-2 py-1 text-xs md:text-xs lg:text-sm"
+              >
+                {t("nav.german")}
+              </Button>
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, delay: 0.4 }}
             >
               <Button
@@ -143,10 +190,10 @@ export const Navbar = () => {
               <Button
                 variant="gold-outline"
                 size="sm"
-                onClick={() => navigate('/contact')}
+                onClick={() => navigate(`/${currentLang}/contact`)}
                 className="text-sm md:text-sm lg:text-base px-4 md:px-4 lg:px-6 py-2 md:py-2 lg:py-2 cursor-pointer hover:shadow-gold transition-all duration-300 hover:scale-105 font-semibold whitespace-nowrap"
               >
-                Contact
+                {t("nav.contact")}
               </Button>
             </motion.div>
             <motion.div
@@ -157,10 +204,10 @@ export const Navbar = () => {
               <Button
                 variant="gold"
                 size="sm"
-                onClick={() => navigate('/book-meeting')}
+                onClick={() => navigate(`/${currentLang}/book-meeting`)}
                 className="text-sm md:text-sm lg:text-base px-4 md:px-4 lg:px-7 py-2 md:py-2 lg:py-2.5 cursor-pointer hover:shadow-lg hover:shadow-gold/30 transition-all duration-300 hover:scale-105 font-semibold whitespace-nowrap"
               >
-                Get Started
+                {t("nav.getStarted")}
               </Button>
             </motion.div>
           </div>
@@ -239,22 +286,22 @@ export const Navbar = () => {
                     <Button
                       variant="gold-outline"
                       onClick={() => {
-                        navigate('/contact');
+                        navigate(`/${currentLang}/contact`);
                         setIsOpen(false);
                       }}
                       className="w-full text-base py-3 cursor-pointer font-semibold hover:shadow-gold transition-all duration-300"
                     >
-                      Contact
+                      {t("nav.contact")}
                     </Button>
                     <Button
                       variant="gold"
                       onClick={() => {
-                        navigate('/book-meeting');
+                        navigate(`/${currentLang}/book-meeting`);
                         setIsOpen(false);
                       }}
                       className="w-full text-base py-3 cursor-pointer font-semibold hover:shadow-lg transition-all duration-300"
                     >
-                      Get Started
+                      {t("nav.getStarted")}
                     </Button>
                   </div>
                 </motion.div>

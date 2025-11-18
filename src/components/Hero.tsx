@@ -2,11 +2,13 @@ import { Button } from "@/components/ui/button";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { ArrowRight, Calendar, Sparkles, TrendingUp, Users, Star, Award } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 // Using Unsplash image - aesthetic laptop workspace, no people
 const heroImage = "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200&h=900&fit=crop&q=80";
 
 export const Hero = () => {
+  const { t } = useTranslation();
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -98,7 +100,7 @@ export const Hero = () => {
               >
                 <Users className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               </motion.div>
-              Trusted by 200+ Growing Businesses
+              {t("hero.badge")}
             </motion.div>
             
             <h1 className="text-3xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-6xl xl:text-7xl font-bold mb-5 sm:mb-6 md:mb-7 leading-[1.15] sm:leading-[1.12] md:leading-[1.1] tracking-tight">
@@ -108,7 +110,15 @@ export const Hero = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.5 }}
               >
-                Save{" "}
+                {t("hero.titleLine1", { percent: "70%" })}
+              </motion.span>
+              <br className="hidden xs:block" />
+              <motion.span
+                className="block xs:inline"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.6 }}
+              >
                 <span className="relative inline-block">
                   <span className="bg-gradient-to-r from-gold via-yellow-400 to-gold bg-clip-text text-transparent animate-gradient">
                     70%
@@ -120,7 +130,6 @@ export const Hero = () => {
                     transition={{ duration: 0.6, delay: 0.8 }}
                   />
                 </span>
-                {" "}on Operations.
               </motion.span>
               <br className="hidden xs:block" />
               <motion.span
@@ -129,7 +138,9 @@ export const Hero = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.6 }}
               >
-                <span className="bg-gradient-to-r from-gold via-yellow-400 to-gold bg-clip-text text-transparent animate-gradient">Scale Faster</span> with Virtual Assistants.
+                <span className="bg-gradient-to-r from-gold via-yellow-400 to-gold bg-clip-text text-transparent animate-gradient">
+                  {t("hero.titleLine2")}
+                </span>
               </motion.span>
               <br className="hidden xs:block" />
               <motion.span
@@ -138,12 +149,12 @@ export const Hero = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.7 }}
               >
-                But Good.
+                {t("hero.subtitle")}
               </motion.span>
       </h1>
             
             <p className="text-base sm:text-lg md:text-xl text-muted-foreground mb-6 sm:mb-7 md:mb-8 leading-relaxed max-w-xl">
-              Reliable VAs • Native Quality Control • No Overhead
+              {t("hero.bullet")}
             </p>
             
             <motion.div
@@ -155,9 +166,12 @@ export const Hero = () => {
               <Button 
                 variant="gold" 
                 size="lg"
-                onClick={() => window.location.href = '/book-meeting'}
+                onClick={() => {
+                  const currentLang = window.location.pathname.match(/^\/(en|de)\b/)?.[1] || 'en';
+                  window.location.href = `/${currentLang}/book-meeting`;
+                }}
                 className="group relative w-full sm:w-auto text-sm sm:text-base md:text-lg px-8 sm:px-10 md:px-12 py-4 sm:py-6 md:py-7 h-auto font-semibold shadow-[0_16px_40px_-18px_hsl(45_80%_55%/0.7)] hover:shadow-[0_24px_60px_-18px_hsl(45_80%_55%/0.9)] transform hover:scale-105 hover:-translate-y-1 transition-all duration-300 cursor-pointer overflow-hidden rounded-2xl"
-                aria-label="Book a free 15-minute consultation"
+                aria-label={t("hero.ctaAria")}
               >
                 {/* Subtle shimmer effect */}
                 <motion.div
@@ -180,8 +194,8 @@ export const Hero = () => {
                 
                 <span className="relative z-10 flex items-center justify-center gap-2">
                   <Calendar className="w-4 h-4 sm:w-5 sm:h-5 group-hover:scale-110 group-hover:rotate-12 transition-all duration-300" aria-hidden="true" />
-                  <span className="hidden sm:inline font-semibold group-hover:tracking-wide transition-all duration-300">Book a Free Consultation (15 min)</span>
-                  <span className="sm:hidden font-semibold group-hover:tracking-wide transition-all duration-300">Book Free Consultation</span>
+                  <span className="hidden sm:inline font-semibold group-hover:tracking-wide transition-all duration-300">{t("hero.ctaLong")}</span>
+                  <span className="sm:hidden font-semibold group-hover:tracking-wide transition-all duration-300">{t("hero.ctaShort")}</span>
                   <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-x-2 group-hover:scale-110 transition-all duration-300" aria-hidden="true" />
                 </span>
               </Button>
@@ -219,7 +233,7 @@ export const Hero = () => {
                     }}
                   />
                 </motion.div>
-                <span className="font-semibold text-foreground">Limited slots available this week</span>
+                <span className="font-semibold text-foreground">{t("hero.urgency")}</span>
               </motion.div>
             </motion.div>
           </motion.div>
@@ -485,7 +499,7 @@ export const Hero = () => {
         className="hidden md:flex absolute bottom-8 md:bottom-10 left-1/2 transform -translate-x-1/2 text-gold"
       >
         <div className="flex flex-col items-center gap-2">
-          <span className="text-xs md:text-sm">Scroll to explore</span>
+          <span className="text-xs md:text-sm">{t("hero.scroll")}</span>
           <svg className="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
           </svg>
